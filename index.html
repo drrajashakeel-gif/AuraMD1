@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clinical Reasoning Intelligence</title>
+<style>
+:root{--bg:#0b1220;--panel:#111d30;--panel2:#17263b;--line:#263951;--text:#edf5ff;--muted:#9eb0c7;--cyan:#53d6df;--blue:#6ca9ff;--warn:#f3c76a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101d30);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+header{padding:22px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:center}
+.brand{font-weight:800;letter-spacing:.02em;font-size:20px}.brand span{color:var(--cyan)}.sub{color:var(--muted);font-size:12px}
+main{max-width:1180px;margin:28px auto;padding:0 18px 60px}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.hero h1{font-size:clamp(25px,4vw,38px);line-height:1.1;margin:0 0 8px}.hero p{color:var(--muted);margin:0;max-width:700px}
+.pill{border:1px solid #356074;color:var(--cyan);border-radius:99px;padding:6px 11px;font-size:11px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:18px}.panel{background:rgba(17,29,48,.94);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 14px 40px #0002}
+h2{font-size:17px;margin:0 0 14px}label{display:block;color:#c9d7e8;font-size:12px;margin:12px 0 6px}
+input,textarea,select{width:100%;background:#0c1727;border:1px solid #30445e;color:var(--text);border-radius:9px;padding:10px 11px;font:inherit;outline:none}textarea{min-height:92px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
+button{border:0;border-radius:10px;background:linear-gradient(100deg,#39bdc9,#579bff);color:#061321;font-weight:750;padding:11px 14px;cursor:pointer}button.secondary{background:#1a2b42;color:#dcecff;border:1px solid #354b65}button:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.small{font-size:11px;color:var(--muted)}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
+.tab{background:#14243a;color:#c4d3e5;border:1px solid #2c405b;padding:10px 6px;font-size:12px}.tab.active{background:#163a4b;color:#8af2ef;border-color:#328c99}
+.result{min-height:280px}.result h3{margin:0 0 8px;font-size:19px}.result p{color:#c6d4e5}.placeholder{border:1px dashed #3a506d;border-radius:12px;padding:24px;text-align:center;color:var(--muted);margin-top:12px}
+.callout{background:#182b40;border-left:3px solid var(--cyan);padding:12px;border-radius:7px;margin:12px 0;color:#dcecff}
+.module-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.module{background:#13243a;border:1px solid #2a405c;border-radius:11px;padding:11px;text-align:left;color:var(--text)}.module strong{display:block;font-size:13px}.module span{font-size:11px;color:var(--muted)}
+footer{color:var(--muted);font-size:11px;margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+.status{font-size:11px;color:var(--warn);margin-top:10px}.guides a{color:#80dfe8}.guides li{margin:8px 0;color:#c5d5e7}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.tabs{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">CLINICAL <span>REASONING</span> INTELLIGENCE</div><div class="sub">A structured clinical reasoning workspace · independent test build</div></div><div class="pill">MCP TEST BUILD · DEMO MODE</div></header>
+<main>
+<div class="hero"><div><h1>Think beyond the diagnosis.</h1><p>Explore the clinical problem, mechanisms, blind spots, missing information, alternative scenarios and prognosis in a structured workspace.</p></div><div class="pill">Guideline-aware architecture</div></div>
+<div class="layout">
+<section class="panel">
+<h2>Clinical case input</h2>
+<label>Clinical problem / presenting complaint</label><textarea id="problem" placeholder="e.g. 64-year-old with acute chest pain, dyspnoea and ST elevation..."></textarea>
+<label>Relevant history</label><textarea id="history" placeholder="Onset, risk factors, comorbidities, medications, allergies..."></textarea>
+<label>Examination findings</label><textarea id="exam" placeholder="Vitals, focused examination, red flags..."></textarea>
+<label>Investigations</label><textarea id="tests" placeholder="ECG, laboratory results, imaging, trends..."></textarea>
+<label>Clinical setting</label><select id="setting"><option>Emergency department</option><option>Inpatient / ward</option><option>Critical care</option><option>Outpatient</option><option>Other</option></select>
+<div class="actions"><button id="analyze">Build reasoning map</button><button class="secondary" id="clear">Clear</button></div>
+<div class="status" id="status">Demo mode: outputs are structured prompts, not patient-specific AI conclusions.</div>
+</section>
+<section class="panel">
+<div class="tabs" id="tabs">
+<button class="tab active" data-tab="problem">Problem</button><button class="tab" data-tab="pathophysiology">Pathophysiology</button><button class="tab" data-tab="blindspots">Blind spots</button><button class="tab" data-tab="whatif">What if?</button>
+<button class="tab" data-tab="missing">Missing pieces</button><button class="tab" data-tab="prognosis">Prognosis</button><button class="tab" data-tab="guidelines">Guidelines</button><button class="tab" data-tab="actions">Action considerations</button>
+</div>
+<div class="result" id="result"><div class="placeholder"><h3>Your reasoning workspace is ready</h3>Enter a clinical case and select <b>Build reasoning map</b>. Each module will organise the questions a clinician should consider.</div></div>
+</section>
+</div>
+<footer><b>Clinical safety:</b> This prototype is for workflow testing and education, not diagnosis or treatment. It does not yet retrieve or verify live guideline text. Confirm recommendations against current primary society publications and local protocols. Do not enter identifiable patient information.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let active='problem',caseData=null;
+const modules={
+problem:{title:'Problem representation',intro:'Compress the case into a concise, clinically useful representation.',items:['What is the dominant syndrome?','What is acute versus chronic?','Which findings are objective, and which are reported?','What is the immediate threat that must be excluded?','What is the leading working diagnosis and its strongest supporting evidence?']},
+pathophysiology:{title:'Pathophysiology',intro:'Connect the clinical phenotype to plausible mechanisms.',items:['Which mechanism could explain the presenting symptoms?','How do the examination and investigations fit that mechanism?','Are there competing mechanisms or multiple simultaneous processes?','Which expected findings are absent, and does that weaken the hypothesis?','What mechanism would explain deterioration or treatment non-response?']},
+blindspots:{title:'Blind spots',intro:'Actively search for dangerous omissions and cognitive errors.',items:['Could a time-critical alternative diagnosis mimic the leading diagnosis?','Is there a second diagnosis that explains discordant findings?','Could medication effects, interactions or withdrawal contribute?','Are age, pregnancy status, renal/hepatic function or frailty relevant?','Could anchoring, premature closure or confirmation bias be operating?']},
+whatif:{title:'What if?',intro:'Stress-test the working model against alternative scenarios.',items:['What if the patient deteriorates over the next hour?','What if the key investigation is falsely reassuring?','What if the initial treatment fails?','What new finding would change the differential diagnosis?','What if a major comorbidity or contraindication changes the risk-benefit balance?']},
+missing:{title:'Missing pieces',intro:'Identify information that could change diagnosis, risk or management.',items:['Which history details are essential but not supplied?','Which vital signs and examination findings are missing?','Which investigations are needed to confirm or refute the leading hypotheses?','What medication, allergy and comorbidity information is needed?','What uncertainty must be resolved before a consequential decision?']},
+prognosis:{title:'Prognosis',intro:'Frame likely trajectory and determinants of outcome without false precision.',items:['What factors suggest higher or lower short-term risk?','Which complications should be anticipated and monitored?','What clinical trajectory would indicate improvement or deterioration?','Which validated risk score is appropriate, if any, and are all inputs available?','What follow-up, reassessment or escalation thresholds are needed?']},
+guidelines:{title:'Guideline intelligence',intro:'Use primary society documents and verify the exact recommendation before applying it.',items:['Identify the relevant specialty and clinical syndrome.','Search current ESC and AHA/ACC guidance, plus other relevant societies.','Record title, society, publication/update year and stable source URL.','Extract exact recommendation wording, class and evidence level only when present in the source.','Check population, exclusions, contraindications and local applicability.'],links:[['ESC Clinical Practice Guidelines','https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines'],['ACC/AHA Guidelines','https://www.acc.org/guidelines'],['AHA Professional Heart Daily','https://professional.heart.org/'] ]},
+actions:{title:'Clinical action considerations',intro:'A checklist for clinician-led decisions, not an automated prescription.',items:['What immediate stabilisation or monitoring may be required?','Which diagnostic tests could change immediate management?','What treatment options are guideline-supported for this population?','What contraindications, interactions, dose adjustments or precautions apply?','What response measures and reassessment interval should be documented?']}
+};
+function render(tab){active=tab;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));let m=modules[tab];let d=caseData;let context=d?`<div class="callout"><b>Case context:</b> ${escapeHtml(d.problem||'No presenting problem entered')}<br><span class="small">${escapeHtml(d.setting)}</span></div>`:'';
+let html=`${context}<h3>${m.title}</h3><p>${m.intro}</p><ol>${m.items.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+if(tab==='problem'&&d)html+=`<div class="callout"><b>Supplied data</b><br>History: ${escapeHtml(d.history||'Not provided')}<br>Examination: ${escapeHtml(d.exam||'Not provided')}<br>Investigations: ${escapeHtml(d.tests||'Not provided')}</div>`;
+if(tab==='guidelines')html+=`<div class="guides"><h3>Primary source portals</h3><ul>${m.links.map(l=>`<li><a target="_blank" rel="noopener" href="${l[1]}">${l[0]}</a></li>`).join('')}</ul></div><div class="small">No live guideline text has been indexed in this demo. The production build should retrieve versioned documents and retain source passages for audit.</div>`;
+html+=`<div class="callout"><b>Reasoning discipline:</b> Separate established facts, working hypotheses and unknowns. Document uncertainty. A clinician must verify all decisions against the current source guideline and patient context.</div>`;
+$('result').innerHTML=html;}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>render(b.dataset.tab)));
+$('analyze').addEventListener('click',()=>{caseData={problem:$('problem').value,history:$('history').value,exam:$('exam').value,tests:$('tests').value,setting:$('setting').value};$('status').textContent='Reasoning scaffold created locally. No AI model or guideline retrieval is connected.';render('problem')});
+$('clear').addEventListener('click',()=>{['problem','history','exam','tests'].forEach(id=>$(id).value='');caseData=null;$('status').textContent='Demo mode: outputs are structured prompts, not patient-specific AI conclusions.';render('problem')});
+render('problem');
+</script>
+</body></html>
